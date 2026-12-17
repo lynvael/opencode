@@ -1,0 +1,250 @@
+{
+  "shell": "C:\\bin\\bash.exe",
+  "snapshots": true,
+  "compaction": {
+    "auto": true,
+    "background": true,
+    "keep": {
+      "tokens": 20000,
+    },
+    "buffer": "20%",
+  },
+  "mcp": {
+    "servers": {
+      "exa": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp",
+        "disabled": false,
+      },
+      "chrome-dev-tools": {
+        "type": "local",
+        "command": ["npx", "-y", "chrome-devtools-mcp@1.9.0", "--headless", "--no-usage-statistics", "--isolated", "--viewport=1920x1080", "--memoryDebugging"],
+        "disabled": false,
+        "timeout": {
+          "catalog": 30000,
+          "execution": 30000,
+        },
+      },
+      "rea": {
+        "type": "local",
+        "command": ["C:\\bin\\node\\node.exe", "C:\\bin\\rea\\node_modules\\rea-agents\\scripts\\rea.mjs", "mcp"],
+        "disabled": false,
+        "environment": {
+          "GHIDRA_INSTALL_DIR": "C:\\Tools\\ghidra_12.2_PUBLIC",
+        },
+      },
+    },
+  },
+  // "enabled_providers": ["frankrg", "routerai"],
+  "providers": {
+    "frankrg": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "name": "frankrg",
+      "settings": {
+        "baseURL": "https://ai.frankrg.com/direct/v1",
+      },
+      "models": {
+        "FrankAI": {
+          "name": "FrankAI",
+          "attachment": false,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"],
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 262144,
+          },
+          "settings": {
+            "reasoningEffort": "high",
+            "temperature": 0.7,
+          },
+          "body": {
+            "allowed_openai_params": ["reasoning_effort"],
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content",
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low",
+              },
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high",
+              },
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh",
+              },
+            },
+          ],
+        },
+      },
+    },
+  },
+  "default_agent": "Hiyuki",
+  "agents": {
+    "plan": { "disabled": true },
+    "build": { "disabled": true },
+    "Hiyuki": {
+      "model": {
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
+      },
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "*", "effect": "ask" },
+        { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+        { "action": "external_directory", "resource": "~/.cache/opencode/**", "effect": "allow" },
+      ],
+    },
+    "Shoki": {
+      "model": {
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
+      },
+      "permissions": [{ "action": "skill", "resource": "*", "effect": "deny" }],
+    },
+    "Luno": {
+      "model": {
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
+      },
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "ui-ux-pro-max", "effect": "allow" },
+      ],
+    },
+    "Chisa": {
+      "model": {
+        "providerID": "frankrg",
+        "model": "FrankAI",
+        "variant": "xhigh",
+      },
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+      ],
+    },
+    "Lucilla": {
+      "model": {
+        "providerID": "frankrg",
+        "model": "FrankAI",
+        "variant": "xhigh",
+      },
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "stop-slop", "effect": "allow" },
+        { "action": "skill", "resource": "no-ai-slop", "effect": "allow" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+      ],
+    },
+    "Lynae": {
+      "model": {
+        "providerID": "frankrg",
+        "model": "FrankAI",
+        "variant": "xhigh",
+      },
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "chrome-*", "effect": "allow" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+      ],
+    },
+    "Morney": {
+      "model": {
+        "providerID": "frankrg",
+        "model": "FrankAI",
+        "variant": "xhigh",
+      },
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "go-*", "effect": "allow" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+      ],
+    },
+    "Zani": {
+      "model": {
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
+      },
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "debug-optimize-lcp", "effect": "allow" },
+        { "action": "skill", "resource": "memory-leak-debugging", "effect": "allow" },
+        { "action": "skill", "resource": "chrome-devtools", "effect": "allow" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+      ],
+    },
+    "Aya": {
+      "model": {
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
+      },
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "*", "effect": "deny" },
+        { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+      ],
+    },
+  },
+  "permissions": [
+    { "action": "skill", "resource": "*", "effect": "deny" },
+    { "action": "skill", "resource": "opencode", "effect": "allow" },
+    // Approved scratch dir for external tooling (scripts, temp artifacts, validation output).
+    // Kept before the secrets denies below: last match wins, so this ordering
+    // still lets *.env/*.key/... denies apply to secret files inside the dir.
+    { "action": "external_directory", "resource": "C:/Temp/opencode/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "C:/Users/illenium/.cache/opencode/*  *", "effect": "allow" },
+    // Browser screenshots (browser.screenshot exports): allow create + view without prompts.
+    { "action": "external_directory", "resource": "C:/Users/illenium/.cache/opencode/browser-exports/*", "effect": "allow" },
+    { "action": "read", "resource": "C:/Users/illenium/.cache/opencode/browser-exports/*", "effect": "allow" },
+    { "action": "edit", "resource": "C:/Users/illenium/.cache/opencode/browser-exports/*", "effect": "allow" },
+    { "action": "read", "resource": "C:/Temp/opencode/*", "effect": "allow" },
+    { "action": "edit", "resource": "C:/Temp/opencode/*", "effect": "allow" },
+    // Secrets protection: agents must not read or modify env / key / credential files.
+    // Global rules; applies to every agent. Patterns match whole normalized paths (* spans /).
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.envrc", "effect": "deny" },
+    { "action": "read", "resource": "*.pem", "effect": "deny" },
+    { "action": "read", "resource": "*.key", "effect": "deny" },
+    { "action": "read", "resource": "*.p12", "effect": "deny" },
+    { "action": "read", "resource": "*.pfx", "effect": "deny" },
+    { "action": "read", "resource": "*id_rsa*", "effect": "deny" },
+    { "action": "read", "resource": "*id_ed25519*", "effect": "deny" },
+    { "action": "read", "resource": "*credentials*", "effect": "deny" },
+    { "action": "read", "resource": "*.secret", "effect": "deny" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*.env.*", "effect": "deny" },
+    { "action": "edit", "resource": "*.envrc", "effect": "deny" },
+    { "action": "edit", "resource": "*.pem", "effect": "deny" },
+    { "action": "edit", "resource": "*.key", "effect": "deny" },
+    { "action": "edit", "resource": "*.p12", "effect": "deny" },
+    { "action": "edit", "resource": "*.pfx", "effect": "deny" },
+    { "action": "edit", "resource": "*id_rsa*", "effect": "deny" },
+    { "action": "edit", "resource": "*id_ed25519*", "effect": "deny" },
+    { "action": "edit", "resource": "*credentials*", "effect": "deny" },
+    { "action": "edit", "resource": "*.secret", "effect": "deny" },
+  ],
+}
