@@ -1,5 +1,5 @@
 {
-  "shell": "C:\\bin\\bash.exe",
+  "shell": "C:/bin/msys2-bash.exe",
   "snapshots": true,
   "compaction": {
     "auto": true,

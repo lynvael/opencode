@@ -12,7 +12,7 @@
 
 ## Environment
 
-- Host is Windows. The shell is bash (`C:\bin\bash.exe`).
+- Host is Windows. The shell is MSYS2 bash (`C:\msys64\usr\bin\bash.exe`), launched via the `C:\bin\msys2-bash.exe` wrapper, which prepends `C:\msys64\usr\bin` to PATH.
 - Use `C:\Temp` as the only temp/scratch directory: write scratch files there, never inside the repo or the system temp dir. Any other external path requires approval.
 - Use repo-relative paths in answers unless an absolute path is required.
 
