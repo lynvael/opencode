@@ -101,9 +101,10 @@
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "icm-architect", "effect": "allow" },
+        { "action": "skill", "resource": "caveman", "effect": "allow" },
         { "action": "external_directory", "resource": "*", "effect": "ask" },
-        { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
-        { "action": "external_directory", "resource": "C:/Temp/opencode/*", "effect": "allow" },
+        { "action": "external_directory", "resource": "C:/Temp/*", "effect": "allow" },
+        { "action": "external_directory", "resource": "C:/Temp", "effect": "allow" },
         { "action": "external_directory", "resource": "~/.cache/opencode/**", "effect": "allow" },
       ],
     },
@@ -129,9 +130,8 @@
     },
     "Chisa": {
       "model": {
-        "providerID": "frankrg",
-        "model": "FrankAI",
-        "variant": "xhigh",
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
@@ -141,9 +141,8 @@
     },
     "Lucilla": {
       "model": {
-        "providerID": "frankrg",
-        "model": "FrankAI",
-        "variant": "xhigh",
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
@@ -155,9 +154,8 @@
     },
     "Lynae": {
       "model": {
-        "providerID": "frankrg",
-        "model": "FrankAI",
-        "variant": "xhigh",
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
@@ -173,9 +171,8 @@
     },
     "Morney": {
       "model": {
-        "providerID": "frankrg",
-        "model": "FrankAI",
-        "variant": "xhigh",
+        "providerID": "opencode-go",
+        "model": "deepseek-v4.1-flash",
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
@@ -213,16 +210,20 @@
     { "action": "skill", "resource": "*", "effect": "deny" },
     { "action": "skill", "resource": "opencode", "effect": "allow" },
     // Approved scratch dir for external tooling (scripts, temp artifacts, validation output).
+    // C:\Temp is the sole approved scratch/temp dir on Windows (C:/Temp/* here).
     // Kept before the secrets denies below: last match wins, so this ordering
     // still lets *.env/*.key/... denies apply to secret files inside the dir.
-    { "action": "external_directory", "resource": "C:/Temp/opencode/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "C:/Temp/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "C:/Temp", "effect": "allow" },
     { "action": "external_directory", "resource": "~/.cache/opencode/*", "effect": "allow" },
     // Browser screenshots (browser.screenshot exports): allow create + view without prompts.
     { "action": "external_directory", "resource": "~/.cache/opencode/browser-exports/*", "effect": "allow" },
     { "action": "read", "resource": "C:/Users/illenium/.cache/opencode/browser-exports/*", "effect": "allow" },
     { "action": "edit", "resource": "C:/Users/illenium/.cache/opencode/browser-exports/*", "effect": "allow" },
-    { "action": "read", "resource": "C:/Temp/opencode/*", "effect": "allow" },
-    { "action": "edit", "resource": "C:/Temp/opencode/*", "effect": "allow" },
+    { "action": "read", "resource": "C:/Temp/*", "effect": "allow" },
+    { "action": "read", "resource": "C:/Temp", "effect": "allow" },
+    { "action": "edit", "resource": "C:/Temp/*", "effect": "allow" },
+    { "action": "edit", "resource": "C:/Temp", "effect": "allow" },
     // Secrets protection: agents must not read or modify env / key / credential files.
     // Global rules; applies to every agent. Patterns match whole normalized paths (* spans /).
     { "action": "read", "resource": "*.env", "effect": "deny" },
