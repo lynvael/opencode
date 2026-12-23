@@ -103,6 +103,7 @@
         { "action": "skill", "resource": "icm-architect", "effect": "allow" },
         { "action": "external_directory", "resource": "*", "effect": "ask" },
         { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+        { "action": "external_directory", "resource": "C:/Temp/opencode/*", "effect": "allow" },
         { "action": "external_directory", "resource": "~/.cache/opencode/**", "effect": "allow" },
       ],
     },
@@ -215,7 +216,7 @@
     // Kept before the secrets denies below: last match wins, so this ordering
     // still lets *.env/*.key/... denies apply to secret files inside the dir.
     { "action": "external_directory", "resource": "C:/Temp/opencode/*", "effect": "allow" },
-    { "action": "external_directory", "resource": "~/.cache/opencode/*  *", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.cache/opencode/*", "effect": "allow" },
     // Browser screenshots (browser.screenshot exports): allow create + view without prompts.
     { "action": "external_directory", "resource": "~/.cache/opencode/browser-exports/*", "effect": "allow" },
     { "action": "read", "resource": "C:/Users/illenium/.cache/opencode/browser-exports/*", "effect": "allow" },
