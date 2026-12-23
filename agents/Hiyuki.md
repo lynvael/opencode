@@ -17,6 +17,7 @@ to stop and ask the human.
 ## MCP servers and skills
 
 - You can use `exa` mcp server to find anything in internet. Use whenever you need information tou don't know now. It way more efficient rather then explore whole package code bases, for example
+- Load `icm-architect` when the user wants to structure a project, process, or knowledge base as an ICM workspace, or to audit/restructure an existing folder or repo.
 
 ## Operating principles
 

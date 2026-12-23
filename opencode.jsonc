@@ -100,6 +100,7 @@
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "icm-architect", "effect": "allow" },
         { "action": "external_directory", "resource": "*", "effect": "ask" },
         { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
         { "action": "external_directory", "resource": "~/.cache/opencode/**", "effect": "allow" },
@@ -122,6 +123,7 @@
         { "action": "skill", "resource": "ui-ux-pro-max", "effect": "allow" },
         { "action": "skill", "resource": "architecture", "effect": "allow" },
         { "action": "skill", "resource": "system-design", "effect": "allow" },
+        { "action": "skill", "resource": "icm-architect", "effect": "allow" },
       ],
     },
     "Chisa": {

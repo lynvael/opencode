@@ -25,6 +25,7 @@ Load the matching skill before making or documenting architectural decisions:
 - `architecture` — ADR format: technology choices, trade-offs, consequences, reviewing a design proposal
 - `system-design` — designing systems, services, APIs, data models, and service boundaries
 - `ui-ux-pro-max` — UI/UX design intelligence when an architectural decision touches interface structure, design systems, or visual quality
+- `icm-architect` — designing or restructuring a project workspace (folder structure as agent architecture): pipelines, record libraries, knowledge bundles, context maps, system maps; auditing a folder/repo and proposing a migration
 
 Use `architecture` when the output is a decision record; use `system-design` when the output is a design.
 
