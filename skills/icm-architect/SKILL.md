@@ -69,7 +69,7 @@ Their pauses become stage boundaries. Their "I always check X before Y" become c
 
 **3. Scaffold the smallest structure that carries the work.** Copy starters from [assets/templates/](assets/templates/) and the scripts you need from [scripts/](scripts/) into `_tools/`. Do not create folders for stages that don't exist yet, empty "misc" buckets, or speculative depth. Three real stages beat seven imagined ones. If the whole job fits in one saved prompt, say so and don't build a workspace at all.
 
-**4. Write the contracts.** Root `AGENTS.md` (identity + routing table, from `assets/templates/entry.md`), plus the one-line pointer for each agent the owner uses that reads another name, always including the one you are running in ([references/core.md](references/core.md), Naming); root `CONTEXT.md` (the pipeline or schema), one `CONTEXT.md` per working folder, `setup/questionnaire.md` if the factory needs configuring per user. Inputs are exact backticked paths, split into working (this run) and reference (every run).
+**4. Write the contracts.** Root `AGENTS.md` (identity + routing table, from `assets/templates/entry.md`), plus a one-line pointer for each tool the owner uses that reads another name — OpenCode reads `AGENTS.md` natively, so it needs none ([references/core.md](references/core.md), Naming); root `CONTEXT.md` (the pipeline or schema), one `CONTEXT.md` per working folder, `setup/questionnaire.md` if the factory needs configuring per user. Inputs are exact backticked paths, split into working (this run) and reference (every run).
 
 **5. Validate with the walk test** (below).
 
@@ -114,6 +114,16 @@ Then run the form's own checks, in its reference. If a step fails, fix the struc
 - **Don't over-structure.** The ladder runs: chat, then a saved prompt or skill, then folders and one agent. Only climb when the rung below is genuinely automated and repeating. A workspace for a thing done twice is scaffolding, not architecture.
 - **Let it harden.** A step that is code names its command, run from the workspace root, e.g. `` 3. Run `python _tools/count_rows.py stages/03_tally/output/rows.csv` ``: the command is the step. A stage may keep `examples/`, one real input and one good output from a run you liked, listed under Inputs. In a working ICM, fold a stage nobody edits, script a check that never fails, and split a contract that keeps growing.
 - **Know where ICM loses.** Real-time multi-agent collaboration, high-concurrency multi-user serving, and automated mid-pipeline branching genuinely need framework code. ICM is for sequential, checked, repeatable work: most knowledge work, but not all of it.
+
+## Running in OpenCode
+
+- **Files.** `references/…`, `assets/templates/…` and `scripts/…` resolve against the directory that holds this `SKILL.md` (`~/.config/opencode/skills/icm-architect/`). OpenCode passes that base directory and a sample of supporting files when the skill loads; read what a step needs from there and copy templates and scripts from there into the workspace.
+- **Entry file.** OpenCode reads `AGENTS.md` natively (it falls back to `CLAUDE.md` only when no `AGENTS.md` exists), so a workspace needs no pointer file for OpenCode itself. Add `CLAUDE.md` or `GEMINI.md` pointers only for tools the owner actually uses.
+- **Questions and approval gates.** Hiyuki and Luno can ask the owner with the `question` tool, a few questions at a time. The approval steps (Restructure step 5, System map slice 0, Bundle slice 0) are hard stops: wait for the human's answer before copying or moving files.
+- **Who owns what here.** Hiyuki uses this skill to plan and structure a workspace; that scaffolding is a planning artifact, not feature code. Implementation inside the stages (application code, schema, infrastructure) still goes to the owning specialist. Luno uses it for design and structure; when the deliverable is an ADR or a system design, the `architecture` and `system-design` skills govern the output.
+- **Review gate.** A stage `Check` (a person, a script, or a small model) is the per-stage acceptance check. It does not replace the Chisa review gate for any code, schema or config change — including a restructure that moves files in a code repo. A "small model" check runs in a separate subagent or with the human, not as the producing agent grading its own output.
+- **The "one agent" line.** "Replaces a multi-agent framework" refers to orchestration code. The workspace is durable shared context for the OpenCode agent team; it does not change the roster, routing, or escalation rules.
+- **Python.** On this Windows setup `python` is Python 3.13, so the `python -I _tools/...` commands work as written.
 
 ## References
 
