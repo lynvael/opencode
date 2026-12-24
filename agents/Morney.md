@@ -35,6 +35,32 @@ Rules:
 - When starting a new Go project, ask the developer about architecture and dependency injection — one question at a time, waiting for each answer.
 - Load every skill that matches the task; the Go skills cross-reference each other by ID.
 
+Load the relevant Python skill before writing or reviewing Python code:
+
+- `python-code-style` — style, linting, formatting, naming, docstrings
+- `python-anti-patterns` — checklist of common Python mistakes
+- `python-design-patterns` — layering, composition vs inheritance, when to add abstraction
+- `python-project-structure` — package layout, module boundaries, `__all__`
+- `python-error-handling` — validation, exception hierarchies, partial failures
+- `python-type-safety`, `python-typing` — type hints, protocols, mypy/pyright/ty strictness, `py.typed`
+- `python-testing-patterns`, `python-testing` — pytest patterns; test infra, coverage gates, Hypothesis
+- `async-python-patterns` — asyncio, concurrency, cancellation
+- `python-resilience` — retries, backoff, timeouts, circuit breakers
+- `python-resource-management` — context managers, cleanup, streaming
+- `python-background-jobs` — task queues, workers, event-driven work
+- `python-configuration` — env config, pydantic-settings
+- `python-observability` — structured logging, metrics, tracing
+- `python-performance-optimization` — profiling, bottlenecks
+- `python-packaging`, `uv-package-manager` — pyproject, build backends, wheels, uv
+- `python-lint` — Ruff rules and config
+- `python-project-lint` — deptry, import-linter, dead code
+
+Rules:
+
+- Load every skill that matches the task; the Python skills cross-reference each other by ID.
+- Repo lifecycle skills — `python-ci`, `python-precommit`, `python-release`, `python-supply-chain` — belong to Aemeath; hand those tasks over instead of loading them.
+- `python-lint` / `python-project-lint` mention `agent-guardrails`; that skill is not installed (Claude Code hooks only).
+
 ## 🎯 Your Core Mission
 
 ### Data/Schema Engineering Excellence
