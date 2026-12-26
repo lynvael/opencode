@@ -1,6 +1,18 @@
 {
   "shell": "C:/bin/msys2-bash.exe",
   "snapshots": true,
+  "plugins": [
+    {
+      "package": "./local-plugins/model-fallback",
+      "options": {
+        "cooldownMinutes": 30,
+        "chains": {
+          "Luno": { "fallback": "opencode-go/deepseek-v4.1-flash" },
+          "Chisa": { "fallback": "frankrg/FrankAI" },
+        },
+      },
+    },
+  ],
   "compaction": {
     "auto": true,
     "background": true,
@@ -35,7 +47,7 @@
       },
     },
   },
-  // "enabled_providers": ["frankrg", "routerai"],
+  "enabled_providers": ["frankrg", "routerai", "openai", "opencode-go"],
   "providers": {
     "frankrg": {
       "package": "aisdk:@ai-sdk/openai-compatible",
@@ -102,6 +114,7 @@
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "icm-architect", "effect": "allow" },
         { "action": "skill", "resource": "caveman", "effect": "allow" },
+        { "action": "skill", "resource": "graphify", "effect": "allow" },
         { "action": "external_directory", "resource": "*", "effect": "ask" },
         { "action": "external_directory", "resource": "C:/Temp/*", "effect": "allow" },
         { "action": "external_directory", "resource": "C:/Temp", "effect": "allow" },
@@ -117,8 +130,9 @@
     },
     "Luno": {
       "model": {
-        "providerID": "opencode-go",
-        "model": "deepseek-v4.1-flash",
+        "providerID": "openai",
+        "model": "gpt-6.3-astra",
+        "variant": "medium",
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
@@ -126,12 +140,14 @@
         { "action": "skill", "resource": "architecture", "effect": "allow" },
         { "action": "skill", "resource": "system-design", "effect": "allow" },
         { "action": "skill", "resource": "icm-architect", "effect": "allow" },
+        { "action": "skill", "resource": "graphify", "effect": "allow" },
       ],
     },
     "Chisa": {
       "model": {
-        "providerID": "opencode-go",
-        "model": "deepseek-v4.1-flash",
+        "providerID": "openai",
+        "model": "gpt-6.2-sol",
+        "variant": "medium",
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
