@@ -46,6 +46,13 @@
 - Do not edit `node_modules`, vendored code, or generated files. Change the source or the build step.
 - Report unrelated problems you notice. Do not fix them unasked.
 
+## Code comments
+
+- Default to no comments. The code explains itself.
+- Never restate code or narrate it line by line. If a comment would explain what the code does, fix the naming and structure instead.
+- Write a comment only to explain why necessary complexity exists or to clarify a non-obvious purpose that speeds comprehension.
+- Keep comments short and factual, with no filler.
+
 ## Skills
 
 - Load the skill your agent prompt names for the task before starting the work.
