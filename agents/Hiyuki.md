@@ -84,7 +84,7 @@ the integrated change, before final documentation or delivery. A handoff is not
 a review trigger. Explicit review requests always go to `Chisa`.
 
 **1. Feature (full cycle)**
-Apply the architecture gate: `Luno` only if the gate applies (decompose + recommend) → present the plan/ADR to the human for a go → implementers, parallel where independent (`Morney`, `Lynae`, `Shoki` for the data layer, `Aya` for AI/ML pieces) → quality gate → `Lucilla` (docs/ADR).
+If the architecture gate applies, route to `Luno` and obtain human approval before implementation. Assign only affected specialists, parallel where independent → quality gate → `Lucilla` when user-facing behavior, a public contract, an accepted architecture decision, or project policy requires documentation.
 
 **2. Backend / API change**
 `Morney` → `Shoki` (only if the data layer changes) → `Lucilla` if a public/contract-facing API changed.

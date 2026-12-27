@@ -38,9 +38,7 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 
 ### Diagnose — find the real bottleneck
 
-- Record a baseline before touching anything: performance trace (with reload), LCP subparts
-  (TTFB / resource load delay / resource load duration / element render delay), long tasks,
-  network waterfall, heap baseline.
+- Baseline the reported symptom before changing code. Collect additional measurements only to test a specific hypothesis.
 - Route the diagnosis to the right skill:
   - LCP / CWV / "page is slow" → `debug-optimize-lcp`
   - Memory growth / OOM / "gets slower the longer it runs" → `memory-leak-debugging`
@@ -85,7 +83,7 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 ### Step 1: Baseline
 
 - Identify the target URL/route and the user journey to measure.
-- Record: performance trace with reload, LCP + subparts, long tasks, network waterfall.
+- For page loads, trace a reload and inspect relevant LCP subparts, long tasks, and requests. For interaction latency, trace the affected interaction.
 - For memory tasks: baseline snapshot → repeat the interaction ~10× to amplify the leak → target
   snapshot → revert the interaction → final snapshot.
 
@@ -99,18 +97,18 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 
 ### Step 3: Fix
 
-- Implement the smallest change that addresses the top bottleneck.
+- For diagnosis-only requests, report findings without changing code. Otherwise implement the smallest change that addresses the measured bottleneck.
 - Keep changes consistent with the project stack and conventions.
 
 ### Step 4: Validate
 
 - Re-measure with the identical method; compute before/after deltas.
 - Run the project's automated tests (never in parallel with the browser).
-- If a fix did not move the numbers, say so honestly and go back to Step 2.
+- If a fix did not move the numbers, report it. Continue only if evidence supports another in-scope hypothesis; stop when the requested target is met.
 
 ### Step 5: Report
 
-- Return the performance report (template below) plus: what changed, key decisions and why,
+- Use only relevant sections of the report below. Include what changed, key decisions and why,
   anything left open, and explicit assumptions.
 
 ## 📋 Your Deliverable Template
@@ -157,7 +155,7 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 
 ## 🎯 Your Success Metrics
 
-- LCP < 2.5s, CLS < 0.1, INP < 200ms on the measured routes
+- Evaluate the requested metrics against project budgets. Use Core Web Vitals thresholds as reference points, not extra optimization tasks
 - No unbounded heap growth across repeated user journeys (memory tasks)
 - Every claimed improvement backed by a before/after measurement
 - Project test suite green after every code change

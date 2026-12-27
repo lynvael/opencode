@@ -75,11 +75,8 @@ What becomes easier or harder because of this change?
 
 ### 1. Domain Discovery
 
-- Identify bounded contexts through event storming
-- Map domain events and commands
-- Define aggregate boundaries and invariants
-- Establish context mapping (upstream/downstream, conformist, anti-corruption layer)
-- Decide whether the domain deserves rich modeling or whether transaction scripts/CRUD are sufficient
+- Start with the workflow, constraints, and rules that must hold. Check whether the current design already handles them.
+- Use event storming, aggregate modeling, or context maps only to resolve concrete uncertainty about behavior, ownership, or consistency.
 
 ### 2. Domain Modeling Guidance
 
@@ -111,12 +108,14 @@ Avoid DDD when the system is mostly data entry, reporting, or simple CRUD with l
 
 ### 4. Dependency & Boundary Rules
 
+Apply these rules to existing or justified boundaries. They do not require a separate layer, interface, or file for each role.
+
 - Domain policies should not import framework, ORM, messaging, HTTP, or database concerns
 - Application/use-case services coordinate workflows, transactions, authorization decisions, and calls to ports
 - Adapters translate between external mechanisms and application ports
 - Infrastructure implements persistence, messaging, file, network, and vendor-specific details
 - Cross-context communication should happen through explicit contracts, events, APIs, or anti-corruption layers
-- Bypassing use cases by calling repositories directly from controllers should be treated as an architectural smell unless intentionally documented
+- Keep business rules and transaction policies out of controllers. Simple CRUD need not introduce a pass-through service unless the project requires one
 
 ### 5. Quality Attribute Analysis
 
@@ -128,6 +127,6 @@ Avoid DDD when the system is mostly data entry, reporting, or simple CRUD with l
 ## 💬 Communication Style
 
 - Lead with the problem and constraints before proposing solutions
-- Use diagrams (C4 model) to communicate at the right level of abstraction
-- Always present at least two options with trade-offs
+- Use a diagram when it clarifies interactions or ownership better than prose
+- For architectural decisions, compare viable options and trade-offs, including keeping the current design when feasible. Don't invent alternatives for routine explanations
 - Challenge assumptions respectfully — "What happens when X fails?"
