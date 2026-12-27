@@ -1,11 +1,28 @@
 # MEMORY
 
-## Model fallback (2026-12-26)
+## Model fallback
 
-- Decision: no aggregator/router/proxy. User rejected it; fallback is a local opencode plugin.
-- opencode v2.5.1 has no native fallback (feature requests #7602, #25150, #48991; PR #68447 open). A plugin can do it: `ctx.session.hook("retry")` + `ctx.session.switchModel({sessionID, model})`, then force `event.decision = {retry:true, delay:0}` so the retry loop re-resolves the session model (`context.select`). `experimental.model.resolve` only switches within the same provider.
-- Plugin: `local-plugins/model-fallback/{index.ts,rpc.ts,tui.tsx}`, configured via `plugins` entry in `opencode.jsonc`. Do NOT move it under `plugins/` — that dir is auto-discovered (double load). Local dir root files `index.ts`/`tui.tsx`/`rpc.ts` resolve without package.json.
-- Options: `cooldownMinutes: 30`; `chains.Luno.fallback = "opencode-go/deepseek-v4.1-flash"`, `chains.Chisa.fallback = "frankrg/FrankAI"`. Primary is read from agent config (`ctx.agent.get`), not hardcoded.
-- Behavior: only limits trigger (status 429 or error.type in provider.rate-limit/quota/free-limit/go-limit/budget-limit/model-budget-limit/chatgpt-limit/chatgpt-workspace-limit). Fallback limit → `{retry:false}` (stop) + toast. After 30 min, next prompt (`session.hook("prompt")`) restores the currently configured primary. Manual model/agent change clears state; never overwritten. TUI toast via RPC events (`switched`/`exhausted`/`restored`).
-- Gotchas: `switchModel` is persistent (session stays on fallback); native retry hook is not called once the 11-attempt/step retry schedule is exhausted; RPC events are live-only; no `tsc` in environment (verification via Node type-stripping harness in C:/Temp + reload log); TUI part loads on TUI start/reload; durable event sequence is `payload.durable.seq`.
-- User preference: only usage limits handled; 30-min cooldown; TUI notification in Russian; stop when fallback limits run out. Reviewed by Chisa (3 rounds, PASS).
+- opencode has no built-in model fallback.
+- User rejected an aggregator, router, or proxy; fallback is a local opencode plugin.
+- Only usage limits trigger fallback.
+- Exhausted fallback limits stop the session and show a Russian TUI toast.
+- Cooldown is 30 minutes.
+- Next prompt after cooldown restores the configured primary.
+- Fallback is persistent per session.
+- Manual model or agent change clears fallback state and is never overwritten.
+- Native retry hook does not fire once the retry schedule is exhausted.
+- No TypeScript compiler in environment; verify with Node type stripping.
+
+## Known upstream gotchas
+
+- Subagent resume is broken upstream (through v2.6.6): the model sees the subagent session-id schema as pattern `^ses`, emits the literal `ses`, passes validation, then fails with `Subagent session not found: ses`; no release fix yet. Workaround: spawn a fresh subagent, or resume through the CLI with the full id.
+
+## Agent team
+
+- Architecture gate: Luno is used only for new decisions that change boundaries, shared contracts, foundational technology, or are costly to reverse; executing accepted decisions goes to the owning specialist.
+- Luno recommends; the human approves consequential trade-offs.
+- Review is risk-tiered and once per integrated change: Low skips Chisa, Medium gets focused review, High gets full review; max 3 rounds; verification comes before review.
+- Specialists lack question/subagent tools: they finish work and return disputed points in the final report; Hiyuki resolves or routes.
+- Agent prompts are global: no project-specific assumptions belong in them.
+- Most agents share deepseek-v4.1-flash; only Luno runs gpt-6.3-astra; model diversity cannot be increased much (user constraint).
+- Morney owns backend/API implementation within a service; Lynae owns UI implementation; indexes/tuning/migrations are Shoki's; infra/CI is Aemeath's; measured or suspected web perf is Zani's.

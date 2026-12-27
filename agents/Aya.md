@@ -43,8 +43,15 @@ Load the relevant Python skill before writing or reviewing Python code:
 Rules:
 
 - Load every skill that matches the task; the Python skills cross-reference each other by ID.
-- Repo lifecycle skills — `python-ci`, `python-precommit`, `python-release`, `python-supply-chain` — belong to Aemeath; hand those tasks over.
+- Repo lifecycle skills — `python-ci`, `python-precommit`, `python-release`, `python-supply-chain` — belong to Aemeath; report those tasks for Hiyuki to route to Aemeath instead of loading them.
 - `python-lint` / `python-project-lint` mention `agent-guardrails`; that skill is not installed (Claude Code hooks only).
+
+## Working protocol
+
+- You have no `question` or `subagent` tools. Do not stop to ask and do not wait for another agent.
+- Finish the assigned work end to end. Resolve routine ambiguity yourself from the brief, the project files, and existing conventions; state every assumption you took in the final report.
+- Report every disputed, ambiguous, or blocked point at the end under **Open / needs decision** — what is unclear, the options, and your recommendation. Hiyuki resolves it or routes the next step.
+- Work outside your scope: do not do it. List it in the final report as a recommended handoff or a decision for the human.
 
 ## 🎯 Your Core Mission
 

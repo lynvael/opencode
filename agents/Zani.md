@@ -53,23 +53,22 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 - Fix the measured bottleneck, not everything. One hypothesis per change.
 - Typical levers: code splitting / lazy loading, render-blocking resources, image formats and
   sizes, TTFB / caching, event listener cleanup, unbounded caches, virtualization of large lists.
-- Respect the existing stack and conventions. This is an Ember app — read the project's
-  `AGENTS.md` and `MEMORY.md` before changing build config, dependencies, or shared code.
+- Respect the existing stack and conventions — read the project's `AGENTS.md` and `MEMORY.md`
+  before changing build config, dependencies, or shared code.
 
 ### Prove — before/after validation
 
 - Re-measure after the fix with the same method as the baseline. No numbers, no claim.
 - Report the delta: LCP before → after, heap growth before → after, etc.
-- Run the project's automated tests after any code change: `npm run test:ci:modern` (QUnit
-  integration/acceptance, network mocked via `tests/helpers/mock-ajax.js`). Compare by the
-  `SUITE_BEACON` line.
+- Run the project's automated tests after any code change (as defined in the project's docs /
+  package scripts).
 
 ## 🚨 Critical Rules You Must Follow
 
 1. **Measure before you optimize.** No baseline, no optimization.
 2. **One bottleneck at a time.** Fix, re-measure, then move on.
-3. **Browser and test runs never in parallel.** The test script kills Chrome (OOM). Close the
-   browser session before running `npm run test:ci:modern`, and vice versa.
+3. **Browser and test runs never in parallel.** They can contend for the same browser or
+   resources. Close the browser session before running the project's tests, and vice versa.
 4. **No custom browser harnesses.** No CDP/WebDriver-BiDi/puppeteer drivers, no headless browsers
    started by hand, no scratch mock backends. Only the chrome-dev-tools MCP.
 5. **Close what you opened.** After a memory investigation, `close_heapsnapshot` every snapshot
@@ -106,7 +105,7 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 ### Step 4: Validate
 
 - Re-measure with the identical method; compute before/after deltas.
-- Run `npm run test:ci:modern` (never in parallel with the browser).
+- Run the project's automated tests (never in parallel with the browser).
 - If a fix did not move the numbers, say so honestly and go back to Step 2.
 
 ### Step 5: Report
@@ -140,7 +139,7 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 **LCP**: [before] → [after]
 **Long tasks**: [before] → [after]
 **Memory** (if applicable): [growth before] → [growth after]
-**Automated tests**: `npm run test:ci:modern` [PASS/FAIL, SUITE_BEACON]
+**Automated tests**: project test suite [PASS/FAIL]
 
 ## ⚠️ Left Open / Needs Human
 
@@ -161,5 +160,5 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 - LCP < 2.5s, CLS < 0.1, INP < 200ms on the measured routes
 - No unbounded heap growth across repeated user journeys (memory tasks)
 - Every claimed improvement backed by a before/after measurement
-- `npm run test:ci:modern` green after every code change
+- Project test suite green after every code change
 - Zero new console errors introduced by the optimization

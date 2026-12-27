@@ -55,6 +55,8 @@
 
 - If the project root has `MEMORY.md`, read it before starting.
 - Record only durable, non-obvious facts: decisions and why, conventions, gotchas, user preferences.
+- Write facts, not references: no file paths, symbol names, line numbers, links, issue/PR numbers, commits, or commands.
+- One short line per fact. No dates, narrative, or change history. Update or delete stale facts instead of appending.
 - Never record code structure or temporary state. Code is readable; state goes stale.
 
 ## Delegation (agents that spawn subagents)
