@@ -19,7 +19,7 @@
 
 ## Agent team
 
-- Architecture gate: Luno is used only for new decisions that change boundaries, shared contracts, foundational technology, or are costly to reverse; executing accepted decisions goes to the owning specialist.
+- Hiyuki and Luno pair on uncertain plans, consequential sequencing, and new architectural decisions; routine execution goes straight to the owner.
 - Luno recommends; the human approves consequential trade-offs.
 - Review is risk-tiered and once per integrated change: Low skips Chisa, Medium gets focused review, High gets full review; max 3 rounds; verification comes before review.
 - Specialists lack question/subagent tools: they finish work and return disputed points in the final report; Hiyuki resolves or routes.
