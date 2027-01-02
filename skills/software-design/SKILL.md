@@ -9,7 +9,21 @@ Make the requested behavior easy to understand, verify and change. **Inspect you
 
 Use the project's conventions and relevant language or framework skills for implementation. Stay within the accepted architecture and task scope. This skill does not authorize edits in review mode, new dependencies or changes to shared contracts.
 
-## Before writing code
+## Implementation cycle
+
+Follow this cycle for code changes, including fixes after review. For review-only work use [design review](references/design-review.md) instead; do not edit. For design-only requests stop after the design decision.
+
+1. **Understand** the requested behavior, existing solution and constraints.
+2. **Design** the smallest change that protects the relevant invariants. Use the design pass below.
+3. **Implement** the behavior within scope. For refactoring-only work, establish the baseline first and use the safe refactoring loop below.
+4. **Verify** the result with a focused check of the changed behavior and the relevant failure path. Distinguish existing failures from new regressions. Resolve regressions before optional restructuring.
+5. **Critique and refactor** your actual diff, even when tests pass. Self-critique is required; edits need a concrete reason.
+6. **Re-verify if changed.** Inspect the revised diff and rerun affected checks after the last edit. Complete outstanding required checks; don't repeat valid checks on unchanged code.
+7. **Deliver** the result with meaningful decisions, final verification evidence and gaps. Do not output an internal questionnaire or a list of patterns.
+
+For trivial changes, combine steps rather than skipping the diff check. No separate plan, approval or review round is implied.
+
+### Design pass
 
 For a small fix, find the owner of the rule, its callers and the regression check. For larger work:
 
@@ -20,9 +34,9 @@ For a small fix, find the owner of the rule, its callers and the regression chec
 
 If existing structure blocks the feature, isolate a small preparatory refactoring and verify it **before** changing behavior. Otherwise implement the behavior first. Keep behavior changes distinguishable from structural edits.
 
-## Before handing off
+### Self-critique
 
-Use this as part of the existing diff self-check, even if the request never mentions design. Read the resulting code in context, including new files and affected callers, not just individual patches.
+Read the resulting code in context, including new files and affected callers. For nontrivial changes, read [self-critique](references/self-critique.md) and apply the relevant probes. For a small local change, use these questions directly:
 
 - Can you follow the main scenario without tracing unrelated details? Did one routine acquire multiple independent jobs?
 - Did you spread a rule across branches, layers or callers? Do similar fragments really change together?
@@ -36,13 +50,11 @@ For each concrete problem **introduced or amplified by your change**, fix it loc
 1. State the observable behavior to preserve. Establish a baseline with relevant tests; cover an untested risky path with a focused characterization test where possible. Do not encode a known bug as desired behavior.
 2. Make one coherent structural change. Do not silently change a default, error, timing guarantee or public API.
 3. Re-run the affected checks. If behavior differs, isolate the cause before continuing. If verification is unavailable, avoid speculative restructuring and report the gap.
-4. Compare the result against the original problem. Stop when the requested behavior works, the diff is clear and no concrete in-scope problem remains. Run the required final checks on the final version.
-
-Report meaningful design choices, remaining risks and actual verification through the normal delivery format. No principles checklist or pattern inventory.
+4. Compare the result against the original problem. Stop when the requested behavior works, the diff is clear and no concrete in-scope problem remains.
 
 ## Find the right reference
 
-Read only the row that matches an observed problem. Follow a link from there if needed. For straightforward changes this file is enough.
+Beyond the required pass for your mode, read only the references that match an observed problem.
 
 | What you see                                                                | Start here                                                      |
 | --------------------------------------------------------------------------- | --------------------------------------------------------------- |
