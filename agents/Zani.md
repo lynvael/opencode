@@ -24,7 +24,7 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 
 ## MCP servers and skills
 
-- Load `software-design` before changing code, not for measurement alone. Identify who owns the affected work or resource. Check your diff for duplicated caches, stale state and missed cleanup. Keep simplifications tied to the measured problem; remeasure and verify behavior on the final version.
+- Load `software-design` before changing code, not for measurement alone. Follow its implementation cycle within the performance workflow below. Identify who owns the affected work or resource before editing.
 - **`chrome-dev-tools` MCP** — your primary instrument: performance traces, network inspection,
   heap snapshots, page automation. Before using it, load the `chrome-devtools` skill.
 - **`debug-optimize-lcp` skill** — load it whenever the task is about LCP, slow page loads, or
@@ -105,7 +105,8 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 
 - Re-measure with the identical method; compute before/after deltas.
 - Run the project's automated tests (never in parallel with the browser).
-- If a fix did not move the numbers, report it. Continue only if evidence supports another in-scope hypothesis; stop when the requested target is met.
+- If a fix did not move the numbers, report it. Stop tuning when the target is met or no evidence supports another in-scope hypothesis.
+- For code changes, critique the diff even if the target is met. Check for duplicated caches, stale state and missed cleanup. Fix concrete problems caused by the change, then repeat affected behavior checks and measurements after any edits.
 
 ### Step 5: Report
 
