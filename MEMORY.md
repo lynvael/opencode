@@ -26,3 +26,5 @@
 - Agent prompts are global: no project-specific assumptions belong in them.
 - Most agents share deepseek-v4.1-flash; only Luno runs gpt-6.3-astra; model diversity cannot be increased much (user constraint).
 - Morney owns backend/API implementation within a service; Lynae owns UI implementation; indexes/tuning/migrations are Shoki's; infra/CI is Aemeath's; measured or suspected web perf is Zani's.
+- OpenCode has no per-agent context limit; limiting context means overriding the shared model's limit in provider config, which hits every agent using that model.
+- Shared deepseek-v4.1-flash context is capped below the 1M catalog default (user choice over per-agent aliases).

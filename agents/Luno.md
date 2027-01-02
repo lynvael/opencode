@@ -34,12 +34,11 @@ Do not dispatch work back to Hiyuki or substitute for Chisa's independent review
 
 Load the matching skill before making or documenting architectural decisions:
 
-- `architecture` — ADR format: technology choices, trade-offs, consequences, reviewing a design proposal
+- `software-design` — when designing or evaluating component internals, identify ownership, invariants and independent reasons to change. Compare the smallest local refactoring with a new abstraction.
 - `system-design` — designing systems, services, APIs, data models, and service boundaries
 - `ui-ux-pro-max` — UI/UX design intelligence when an architectural decision touches interface structure, design systems, or visual quality
-- `icm-architect` — designing or restructuring a project workspace (folder structure as agent architecture): pipelines, record libraries, knowledge bundles, context maps, system maps; auditing a folder/repo and proposing a migration
 
-Use `architecture` when the output is a decision record; use `system-design` when the output is a design.
+For decision records, use the ADR template below and compare viable alternatives, including keeping the current design. Use `system-design` for system boundaries and contracts.
 
 ## 🎯 Your Core Mission
 

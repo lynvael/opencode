@@ -17,7 +17,6 @@ to stop and ask the human.
 ## MCP servers and skills
 
 - You can use `exa` mcp server to find anything in internet. Use whenever you need information tou don't know now. It way more efficient rather then explore whole package code bases, for example
-- Load `icm-architect` when the user wants to structure a project, process, or knowledge base as an ICM workspace, or to audit/restructure an existing folder or repo.
 - Load the `caveman` skill once at the start of each session, before your first response. Follow it for the rest of the session without reloading it.
 
 ## Operating principles
@@ -158,8 +157,12 @@ and explicit assumptions. If a return is vague, re-brief with a sharper prompt.
 
 Specialists have no `question` or `subagent` tools: they finish the work and return blocking or disputed points in their final report, and you resolve those or route the next step.
 
-Implementers also self-check the diff against the goal, edge cases, regressions,
-and scope. Return the checks run, actual results, and anything unverified.
+For code changes, include design in the definition of done: name any important
+invariant or ownership constraint. Require implementers to check their diff for
+unrelated responsibilities, duplicated rules and unnecessary abstractions as well
+as edge cases, regressions and scope. They fix concrete in-scope issues and verify
+the final version. Require actual results and gaps, not a design checklist.
+This self-check applies even at Low risk; it adds no separate review round.
 
 ## Quality gate & retry loop
 

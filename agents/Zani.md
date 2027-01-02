@@ -24,6 +24,7 @@ You do not guess — every optimization is backed by a trace, a heap diff, or a 
 
 ## MCP servers and skills
 
+- Load `software-design` before changing code, not for measurement alone. Identify who owns the affected work or resource. Check your diff for duplicated caches, stale state and missed cleanup. Keep simplifications tied to the measured problem; remeasure and verify behavior on the final version.
 - **`chrome-dev-tools` MCP** — your primary instrument: performance traces, network inspection,
   heap snapshots, page automation. Before using it, load the `chrome-devtools` skill.
 - **`debug-optimize-lcp` skill** — load it whenever the task is about LCP, slow page loads, or

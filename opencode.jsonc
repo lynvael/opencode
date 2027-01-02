@@ -49,6 +49,17 @@
   },
   "enabled_providers": ["frankrg", "routerai", "openai", "opencode-go"],
   "providers": {
+    // Shared by all agents except Luno; caps their context window below the 1M catalog default.
+    "opencode-go": {
+      "models": {
+        "deepseek-v4.1-flash": {
+          "limit": {
+            "context": 786432,
+            "output": 384000,
+          },
+        },
+      },
+    },
     "frankrg": {
       "package": "aisdk:@ai-sdk/openai-compatible",
       "name": "frankrg",
@@ -112,7 +123,6 @@
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
-        { "action": "skill", "resource": "icm-architect", "effect": "allow" },
         { "action": "skill", "resource": "caveman", "effect": "allow" },
         { "action": "skill", "resource": "graphify", "effect": "allow" },
         { "action": "external_directory", "resource": "*", "effect": "ask" },
@@ -137,9 +147,8 @@
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "ui-ux-pro-max", "effect": "allow" },
-        { "action": "skill", "resource": "architecture", "effect": "allow" },
+        { "action": "skill", "resource": "software-design", "effect": "allow" },
         { "action": "skill", "resource": "system-design", "effect": "allow" },
-        { "action": "skill", "resource": "icm-architect", "effect": "allow" },
         { "action": "skill", "resource": "graphify", "effect": "allow" },
       ],
     },
@@ -150,7 +159,7 @@
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
-        { "action": "skill", "resource": "code-review", "effect": "allow" },
+        { "action": "skill", "resource": "software-design", "effect": "allow" },
         { "action": "skill", "resource": "python-anti-patterns", "effect": "allow" },
         { "action": "skill", "resource": "python-code-style", "effect": "allow" },
         { "action": "edit", "resource": "*", "effect": "deny" },
@@ -178,8 +187,7 @@
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "chrome-*", "effect": "allow" },
         { "action": "skill", "resource": "ui-styling", "effect": "allow" },
-        { "action": "skill", "resource": "design", "effect": "allow" },
-        { "action": "skill", "resource": "design-system", "effect": "allow" },
+        { "action": "skill", "resource": "software-design", "effect": "allow" },
         { "action": "skill", "resource": "react-best-practices", "effect": "allow" },
         { "action": "skill", "resource": "composition-patterns", "effect": "allow" },
         { "action": "question", "resource": "*", "effect": "deny" },
@@ -193,6 +201,7 @@
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "software-design", "effect": "allow" },
         { "action": "skill", "resource": "golang-*", "effect": "allow" },
         // Python app/service skills (python-ci/precommit/release/supply-chain live with Aemeath)
         { "action": "skill", "resource": "async-python-patterns", "effect": "allow" },
@@ -226,6 +235,7 @@
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "software-design", "effect": "allow" },
         { "action": "skill", "resource": "debug-optimize-lcp", "effect": "allow" },
         { "action": "skill", "resource": "memory-leak-debugging", "effect": "allow" },
         { "action": "skill", "resource": "chrome-devtools", "effect": "allow" },
@@ -239,6 +249,7 @@
       },
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "software-design", "effect": "allow" },
         // Python for ML: core code + quality tooling + packaging; CI/release live with Aemeath
         { "action": "skill", "resource": "async-python-patterns", "effect": "allow" },
         { "action": "skill", "resource": "python-anti-patterns", "effect": "allow" },
@@ -272,6 +283,7 @@
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
         // Python repo lifecycle: hooks, CI quality gates, releases, supply chain
+        { "action": "skill", "resource": "software-design", "effect": "allow" },
         { "action": "skill", "resource": "python-ci", "effect": "allow" },
         { "action": "skill", "resource": "python-precommit", "effect": "allow" },
         { "action": "skill", "resource": "python-release", "effect": "allow" },
